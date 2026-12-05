@@ -21,10 +21,10 @@ import {
   PreprocessingCancelledError,
 } from '../data/audioPreprocessingEngine';
 import {
-  createDefaultAasistInferenceEngine,
   ModelAssetMissingError,
   VoiceInferenceError,
 } from '../data/voiceInferenceEngine';
+import { createWebAasistInferenceEngine } from '../data/onnxWebSessionFactory';
 import {
   AudioValidationError,
   createPlayableQaWavFile,
@@ -83,9 +83,15 @@ export function VoiceLabPreview({
   const [showTechnicalDetails, setShowTechnicalDetails] = useState(false);
 
   const inferenceEngine = useMemo(
-    () => createDefaultAasistInferenceEngine(modelSpec),
+    () => createWebAasistInferenceEngine(modelSpec),
     [modelSpec],
   );
+
+  useEffect(() => {
+    return () => {
+      inferenceEngine.release();
+    };
+  }, [inferenceEngine]);
 
   // Playback state
   const [isPlaying, setIsPlaying] = useState(false);
@@ -696,7 +702,7 @@ export function VoiceLabPreview({
               {activePrepMeta
                 ? `${activePrepMeta.userLabel}...`
                 : stage.kind === 'running_inference'
-                  ? 'Ready for analysis...'
+                  ? 'Running AASIST Scan...'
                   : 'Analyze Voice'}
             </SignalButton>
 
@@ -733,7 +739,7 @@ export function VoiceLabPreview({
               <p className="text-xs leading-relaxed text-[var(--ds-text-secondary)]">
                 {activePrepMeta
                   ? activePrepMeta.detailLabel
-                  : 'Evaluating validated audio tensors on-device with ONNX Runtime Mobile.'}
+                  : 'Evaluating validated audio tensors locally with ONNX Runtime (AASIST).'}
               </p>
             </div>
           </div>
@@ -882,11 +888,11 @@ export function VoiceLabPreview({
         <SignalCard className="p-4 space-y-3">
           <SignalSectionHeader
             title="Inference Engine Ready · Model Asset Required"
-            supportingText="Your audio passed preprocessing and tensor checks, but the pretrained AASIST ONNX file is not bundled in this build yet."
+            supportingText={`Your audio passed preprocessing and tensor checks, but ${stage.metadata.assetPath} is not bundled for this optional model profile.`}
           />
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--ds-warning-bg)] text-[var(--ds-warning)] font-mono text-[11px] font-medium">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>No Fake Score Shown · Awaiting aasist.onnx</span>
+            <span>No Fake Score Shown · Missing {stage.metadata.assetPath}</span>
           </div>
 
           <ThreatMeter tier="UNVERIFIED" signalIndex={null} />

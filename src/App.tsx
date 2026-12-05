@@ -914,7 +914,7 @@ export default function App() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <SignalSectionHeader
                     title="Risk Result, Alert & History Verifier (QA Fixtures)"
-                    supportingText="Run deterministic AASIST logit fixtures through the real RiskAssessmentEngine, NotificationDeliveryController, and persistent History store. Voice Lab itself remains 100% honest when aasist.onnx is absent."
+                    supportingText="Run deterministic AASIST logit fixtures through the real RiskAssessmentEngine, NotificationDeliveryController, and persistent History store alongside live on-device aasist.onnx inference in Voice Lab."
                   />
                 </div>
                 <div className="flex flex-wrap gap-2">

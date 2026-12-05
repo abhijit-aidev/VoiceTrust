@@ -42,3 +42,5 @@ venv/
 *.pth
 *.pt
 *.onnx
+!app/src/main/assets/models/aasist.onnx
+!public/models/aasist.onnx

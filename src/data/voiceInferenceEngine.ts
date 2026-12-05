@@ -159,8 +159,11 @@ export class InferenceExecutionError extends VoiceInferenceError {
 }
 
 export interface OnnxSessionRunner {
-  runSingleSegment: (inputValues: Float32Array, inputShape: number[]) => number[] | Float32Array;
-  close: () => void;
+  runSingleSegment: (
+    inputValues: Float32Array,
+    inputShape: number[],
+  ) => Promise<number[] | Float32Array> | number[] | Float32Array;
+  close: () => Promise<void> | void;
 }
 
 export interface OnnxSessionFactory {
@@ -306,7 +309,7 @@ export class AasistInferenceEngine {
         );
       }
       try {
-        rawLogitsPerSegment.push(session.runSingleSegment(segment.values, expectedShape));
+        rawLogitsPerSegment.push(await session.runSingleSegment(segment.values, expectedShape));
       } catch (error) {
         if (error instanceof VoiceInferenceError) throw error;
         throw new InferenceExecutionError(

@@ -85,8 +85,8 @@ export function EnvironmentReportModal({ isOpen, onClose }: EnvironmentReportMod
             />
             <SignalKeyValueRow
               label="Bundled aasist.onnx Asset"
-              value="Requires export via tools/export_aasist_onnx.py"
-              valueTone="crimson"
+              value="Bundled (1.6 MB · MIT · clovaai/aasist)"
+              valueTone="safe"
             />
             <SignalKeyValueRow
               label="Android JDK / SDK / Device QA"

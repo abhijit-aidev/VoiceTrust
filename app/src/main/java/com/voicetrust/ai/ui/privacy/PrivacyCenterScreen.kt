@@ -369,7 +369,7 @@ fun PrivacyCenterScreen(
             Text(
                 text = "• VoiceTrust AI does not include analytics SDKs, ad trackers, user accounts, or remote audio upload servers in this build.\n" +
                     "• Typography uses Android's Google Play Services Downloadable Fonts provider (`com.google.android.gms.fonts`), which may fetch font files via Play Services if they are not already cached on your device.\n" +
-                    "• Real AI voice-clone scoring requires the official AASIST ONNX model asset (`assets/models/aasist.onnx`) to be exported and bundled at build time.\n" +
+                    "• On-device voice-clone scoring uses the bundled AASIST ONNX model (`assets/models/aasist.onnx`, MIT License) trained on ASVspoof 2019 LA; raw scores are uncalibrated and can be wrong.\n" +
                     "• No mobile app can guarantee complete protection against scams or compromised devices. Always verify urgent requests independently.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.textSecondary

@@ -73,7 +73,7 @@ VoiceTrust AI declares **only two optional permissions** in `app/src/main/Androi
 
 ## 5. Release Build & Signing Checklist (Before Publishing)
 
-1. **Export & Bundle Model Asset:** Run `python tools/export_aasist_onnx.py` with official `clovaai/aasist` weights and place the verified output at `app/src/main/assets/models/aasist.onnx` (and verify SHA-256).
+1. **Bundled Model Asset Verified:** Official `clovaai/aasist` ASVspoof 2019 LA checkpoint (MIT License, 1.6 MB) is bundled at `app/src/main/assets/models/aasist.onnx` (SHA-256: `130e536266b7c537f9a13029e1612a9f392fd1cc827783683b6d1c062a3db5e1`). Re-export anytime via `python tools/export_aasist_onnx.py` if upgrading checkpoints.
 2. **Configure Release Signing:** Provide keystore path and credentials via local environment variables or `keystore.properties` (never commit `.jks` files or passwords into version control).
 3. **Verify Minified Release Build:** Run `./gradlew assembleRelease` and `./gradlew bundleRelease` in Android Studio / JDK 17+ to verify `app/proguard-rules.pro` keeps ONNX Runtime JNI classes, Room entities/DAOs, WorkManager worker, and Quick Settings `TileService`.
 4. **Physical Device QA Matrix:** Test across Android 8.0 (API 26), Android 12 (API 31), Android 13 (API 33 `POST_NOTIFICATIONS`), and Android 14/15 (API 34–35 `TileService` `PendingIntent`) covering Dark/Light themes, TalkBack, 200% font scaling, permission revocation, and real AASIST ONNX inference latency.

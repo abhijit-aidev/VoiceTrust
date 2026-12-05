@@ -19,7 +19,7 @@ export const PRIVACY_DISCLOSURE_BULLETS: PrivacyDisclosureBullet[] = [
   },
   {
     id: 'model_asset',
-    text: 'Real on-device voice-clone scoring requires the official AASIST ONNX model asset (assets/models/aasist.onnx) to be exported and bundled at build time.',
+    text: 'On-device voice-clone scoring uses the bundled AASIST ONNX model (assets/models/aasist.onnx, MIT License) trained on ASVspoof 2019 LA; raw scores are uncalibrated and can be wrong.',
   },
   {
     id: 'honest_limits',
