@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Monochrome shield outline for Android Quick Settings tile tinting -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2L4,5.5V11.2C4,16.45 7.41,21.31 12,22.5C16.59,21.31 20,16.45 20,11.2V5.5L12,2ZM18,11.2C18,15.33 15.44,19.12 12,20.38C8.56,19.12 6,15.33 6,11.2V6.82L12,4.19L18,6.82V11.2Z" />
+    <!-- Acoustic verification waveform bars inside shield -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8.5,10.5H10V14.5H8.5V10.5ZM11.25,8.25H12.75V16.75H11.25V8.25ZM14,10.5H15.5V14.5H14V10.5Z" />
+</vector>

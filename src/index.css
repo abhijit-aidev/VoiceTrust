@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* DARK SIGNAL — VOICE SECURITY semantic theme tokens
+   Light Theme (:root): Crafted warm Off-White (#F5F0E8) canvas, crisp White cards, Deep Black (#101014) ink.
+   Dark Theme (.dark): Deep Black (#101014) canvas, elevated obsidian cards, Off-White (#F5F0E8) ink.
+*/
+:root {
+  --ds-canvas: #f5f0e8;
+  --ds-surface: #ffffff;
+  --ds-container: #ebe5db;
+  --ds-border: #d6cec2;
+  --ds-text-primary: #101014;
+  --ds-text-secondary: #45444d;
+  --ds-text-muted: #686671;
+
+  --ds-crimson: #a30d32;
+  --ds-crimson-hover: #880a29;
+  --ds-crimson-soft-bg: #fbeaed;
+  --ds-crimson-soft-text: #8c092a;
+
+  --ds-purple: #6425a5;
+  --ds-purple-hover: #531e8a;
+  --ds-purple-soft-bg: #f0e8fa;
+  --ds-purple-soft-text: #531d8c;
+
+  --ds-safe: #166b52;
+  --ds-safe-bg: #e5f4ee;
+  --ds-warning: #945e0b;
+  --ds-warning-bg: #faf0de;
+
+  --ds-primary-btn-bg: #101014;
+  --ds-primary-btn-text: #f5f0e8;
+  --ds-primary-btn-hover: #25252e;
+}
+
+.dark {
+  --ds-canvas: #101014;
+  --ds-surface: #17171e;
+  --ds-container: #1f1f28;
+  --ds-border: #2d2d3a;
+  --ds-text-primary: #f5f0e8;
+  --ds-text-secondary: #bcb6ad;
+  --ds-text-muted: #85807a;
+
+  --ds-crimson: #a30d32;
+  --ds-crimson-hover: #880a29;
+  --ds-crimson-soft-bg: #310e18;
+  --ds-crimson-soft-text: #ff7a96;
+
+  --ds-purple: #6425a5;
+  --ds-purple-hover: #531e8a;
+  --ds-purple-soft-bg: #241438;
+  --ds-purple-soft-text: #c59eff;
+
+  --ds-safe: #2ea37e;
+  --ds-safe-bg: #102a22;
+  --ds-warning: #d99b38;
+  --ds-warning-bg: #2e2210;
+
+  --ds-primary-btn-bg: #f5f0e8;
+  --ds-primary-btn-text: #101014;
+  --ds-primary-btn-hover: #e5dfd5;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ds-canvas);
+    color: var(--ds-text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}

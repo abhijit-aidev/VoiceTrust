@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">VoiceTrust AI</string>
+    <string name="brand_system">DARK SIGNAL — VOICE SECURITY</string>
+    <string name="brand_tagline">Don\'t Trust Every Voice. Verify It.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_voice_lab">Voice Lab</string>
+    <string name="nav_history">History</string>
+    <string name="nav_safety">Safety</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_privacy_center">Privacy Center</string>
+    <string name="qs_tile_label">VoiceTrust AI</string>
+    <string name="qs_tile_subtitle_voice_lab">Open Voice Lab</string>
+    <string name="qs_tile_subtitle_call_state">Call-State On · Lab</string>
+    <string name="qs_tile_subtitle_setup">Finish Setup</string>
+    <string name="qs_tile_subtitle_perm_off">Phone Perm Off</string>
+</resources>

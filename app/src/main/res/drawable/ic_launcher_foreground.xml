@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- VoiceTrust AI geometric shield outline in DARK SIGNAL Off-White (#F5F0E8) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFF5F0E8"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,23 L78,32 V52 C78,67 67.5,79.5 54,85 C40.5,79.5 30,67 30,52 V32 Z" />
+    <!-- Signal waveform bars inside shield: Purple accent + Crimson center pulse -->
+    <path
+        android:strokeColor="#FF6425A5"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:pathData="M42,50 V58" />
+    <path
+        android:strokeColor="#FFA30D32"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,41 V67" />
+    <path
+        android:strokeColor="#FF6425A5"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:pathData="M66,48 V60" />
+</vector>
